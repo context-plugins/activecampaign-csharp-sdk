@@ -1,0 +1,19 @@
+using System.Text.Json.Serialization;
+using Activecampaign.Core.Models;
+using Activecampaign.Models.Enums;
+
+namespace Activecampaign.Models;
+
+public record Details
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("errorCode")]
+    public string? ErrorCode { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("errorSource")]
+    public ErrorSource? ErrorSource { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
